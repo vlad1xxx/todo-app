@@ -1,9 +1,9 @@
 package domain
 
 type TodoList struct {
-	ID          int    `json:"id"`
-	Title       string `json:"title"`
-	Description string `json:"description"`
+	ID          int    `json:"id" db:"id"`
+	Title       string `json:"title" db:"title" "binding:"required"`
+	Description string `json:"description" db:"description"`
 }
 
 type UsersList struct {
@@ -19,8 +19,13 @@ type TodoItem struct {
 	Done        bool   `json:"done"`
 }
 
-type ListsItem struct {
+type ListItem struct {
 	ID     int
 	ListID int
 	ItemID int
+}
+
+type UpdateListInput struct {
+	Title *string `json:"title"`
+	Description *string `json:"description"`
 }
