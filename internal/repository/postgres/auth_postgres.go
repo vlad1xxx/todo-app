@@ -26,12 +26,12 @@ func (r *AuthPostgres) CreateUser(user domain.User) (int, error) {
 		Suffix("RETURNING id").
 		ToSql()
 	if err != nil {
-		return -1, fmt.Errorf("failed to build query: %w", err)
+		return 0, fmt.Errorf("failed to build query: %w", err)
 	}
 	var id int
 	err = r.db.Pool.QueryRow(context.Background(), query, args...).Scan(&id)
 	if err != nil {
-		return -1, fmt.Errorf("failed to create user: %w", err)
+		return 0, fmt.Errorf("failed to create user: %w", err)
 	}
 	return id, nil
 

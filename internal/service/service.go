@@ -20,6 +20,11 @@ type TodoList interface {
 }
 
 type TodoItem interface {
+	Create(userId int, listId int, item domain.TodoItem) (int, error)
+	GetAll(userId int, listId int) ([]domain.TodoItem, error)
+	GetById(userId, itemId int) (domain.TodoItem, error)
+	Update(userId, itemId int, input domain.UpdateItemInput) error
+	Delete(userId, itemId int) error
 }
 
 type Service struct {
@@ -31,6 +36,7 @@ type Service struct {
 func NewService(repos *repo.Repo) *Service {
 	return &Service{
 		Authorization: NewAuthService(repos.Authorization),
-		TodoList: NewTodoListService(repos.TodoList),
+		TodoList:      NewTodoListService(repos.TodoList),
+		TodoItem:      NewTodoItemService(repos.TodoItem, repos.TodoList),
 	}
 }
